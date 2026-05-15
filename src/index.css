@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+}
+
+/* ===================== */
+/* TELA NORMAL           */
+/* ===================== */
+@media screen {
+  .print-area {
+    display: none;
+  }
+}
+
+/* ===================== */
+/* IMPRESSÃO             */
+/* ===================== */
+@media print {
+  @page {
+    size: 80mm auto; /* ou 58mm */
+    margin: 0;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ESCONDE TUDO */
+  body * {
+    display: none !important;
+  }
+
+  /* MOSTRA SOMENTE O RECIBO */
+  .print-area,
+  .print-area * {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .print-area {
+    width: 80mm;
+    max-width: 80mm;
+    padding: 8px;
+
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  /* evita quebra maluca */
+  .print-area * {
+    page-break-inside: avoid;
+  }
+}
